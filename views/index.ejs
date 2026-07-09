@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Management System</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-book-open-reader"></i>
+
+            <div>
+                <h2>Book Management</h2>
+                <span>Manage your library effortlessly</span>
+            </div>
+
+        </div>
+
+        <a href="/add" class="add-btn">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Add New Book
+
+        </a>
+
+    </nav>
+
+    <section class="hero">
+
+        <h1>Welcome to your Digital Library 📚</h1>
+
+        <p>
+            Add, edit and organize your books in one place.
+            Keep your personal collection neat and easy to manage.
+        </p>
+
+    </section>
+
+    <div class="container">
+
+        <% if(books.length===0){ %>
+
+            <div class="empty-state">
+
+                <i class="fa-solid fa-book"></i>
+
+                <h2>No Books Available</h2>
+
+                <p>
+                    Your library is empty.
+                    Start by adding your first book.
+                </p>
+
+                <a href="/add" class="add-book-empty">
+
+                    Add First Book
+
+                </a>
+
+            </div>
+
+        <% } else { %>
+
+        <div class="book-grid">
+
+            <% books.forEach(book => { %>
+
+                <div class="book-card">
+
+                    <div class="book-header">
+
+                        <div class="book-icon">
+
+                            <i class="fa-solid fa-book-open"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h2><%= book.title %></h2>
+
+                        </div>
+
+                    </div>
+
+                    <div class="book-info">
+
+                        <p>
+
+                            <i class="fa-solid fa-user"></i>
+
+                            <strong>Author</strong>
+
+                            <span><%= book.author %></span>
+
+                        </p>
+
+                        <p>
+
+                            <i class="fa-solid fa-calendar-days"></i>
+
+                            <strong>Published</strong>
+
+                            <span><%= book.publishedYear %></span>
+
+                        </p>
+
+                    </div>
+
+                    <div class="price">
+
+                        ₹<%= book.price %>
+
+                    </div>
+
+                    <div class="btn-group">
+
+                        <a href="/edit/<%= book._id %>" class="edit-btn">
+
+                            <i class="fa-solid fa-pen"></i>
+
+                            Edit
+
+                        </a>
+
+                        <form action="/delete/<%= book._id %>" method="POST">
+
+                            <button type="submit" class="delete-btn">
+
+                                <i class="fa-solid fa-trash"></i>
+
+                                Delete
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+        <% } %>
+
+    </div>
+
+</body>
+
+</html>
